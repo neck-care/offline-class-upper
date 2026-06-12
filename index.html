@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>线下康复课程 · 上肢日</title>
+<style>
+:root{--primary:#4caf50;--primary-light:#66bb6a;--primary-lighter:#c8e6c9;--primary-bg:#e8f5e9;--accent:#ff9800;--accent-light:#ffe0b2;--danger:#f44336;--danger-light:#ffcdd2;--text:#2e7d32;--text-secondary:#388e3c;--text-muted:#81c784;--bg:#f5f5f5;--card-bg:#fff;--border:#c8e6c9;--shadow:rgba(76,175,80,.1);--shadow-lg:rgba(76,175,80,.15)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);padding-bottom:70px;overflow-x:hidden}
+.header{text-align:center;padding:16px;background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff;position:sticky;top:0;z-index:100}
+.header h1{font-size:20px;font-weight:700}
+.header p{font-size:13px;opacity:.9;margin-top:4px}
+.progress-bar{display:flex;background:var(--primary-lighter);border-radius:20px;margin:0 16px;overflow:hidden;height:6px}
+.progress-bar .seg{flex:1;transition:background .3s}
+.progress-bar .seg.active{background:var(--primary)}
+.progress-bar .seg.done{background:var(--primary-light)}
+.step-labels{display:flex;padding:10px 8px 6px;font-size:11px;color:var(--text-muted)}
+.step-labels span{flex:1;text-align:center}
+.step-labels span.active{color:var(--primary);font-weight:700}
+.content{padding:12px}
+.step-page{display:none}
+.step-page.active{display:block}
+.section-title{font-size:16px;font-weight:700;margin:8px 0 10px;padding-left:8px;border-left:4px solid var(--primary)}
+.technique-card,.exercise-card{background:var(--card-bg);border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px var(--shadow)}
+.technique-card{background:linear-gradient(135deg,#fff8e1,#fff3e0);border:1px solid var(--accent-light)}
+.exercise-card{border:1px solid var(--border)}
+.card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.card-head h3{font-size:15px;font-weight:700;flex:1}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;margin-right:4px;font-weight:600}
+.tag-warm{background:var(--accent-light);color:#e65100}
+.tag-green{background:var(--primary-bg);color:var(--text)}
+.tag-blue{background:#e3f2fd;color:#1565c0}
+.tag-purple{background:#f3e5f5;color:#7b1fa2}
+.timer-row{display:flex;align-items:center;gap:8px;margin:8px 0}
+.timer-display{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;min-width:70px;text-align:center;color:var(--text)}
+.timer-display.warning{color:var(--danger);animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.btn{border:none;border-radius:8px;padding:6px 14px;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s}
+.btn-start{background:var(--primary);color:#fff}
+.btn-start:active{background:#388e3c}
+.btn-reset{background:var(--primary-bg);color:var(--text)}
+.btn-reset:active{background:var(--primary-lighter)}
+.steps-list{font-size:13px;color:var(--text-secondary);line-height:1.8;padding-left:16px}
+.steps-list li{margin-bottom:2px}
+.effect{font-size:12px;color:var(--primary);font-weight:600;margin-top:6px;padding:4px 8px;background:var(--primary-bg);border-radius:6px}
+.nav-bar{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid var(--border);z-index:100;box-shadow:0 -2px 10px var(--shadow)}
+.nav-item{flex:1;text-align:center;padding:8px 0;font-size:12px;color:var(--text-muted);cursor:pointer;transition:all .2s}
+.nav-item.active{color:var(--primary);font-weight:700}
+.nav-item .nav-icon{font-size:20px;display:block;margin-bottom:2px}
+.summary-card{background:var(--card-bg);border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 2px 8px var(--shadow)}
+.summary-card h3{font-size:15px;font-weight:700;margin-bottom:10px}
+.summary-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:14px}
+.summary-row:last-child{border:none}
+.summary-row .val{font-weight:700;color:var(--primary)}
+textarea{width:100%;border:1px solid var(--border);border-radius:8px;padding:10px;font-size:14px;resize:vertical;min-height:80px;font-family:inherit;color:var(--text)}
+textarea:focus{outline:none;border-color:var(--primary)}
+.hw-list{list-style:none;padding:0}
+.hw-list li{padding:10px 12px;margin-bottom:8px;background:var(--card-bg);border:1px solid var(--border);border-radius:8px;font-size:14px;cursor:pointer;transition:all .2s}
+.hw-list li.checked{background:var(--primary-bg);border-color:var(--primary);color:var(--text)}
+.hw-list li::before{content:"☐ ";font-size:16px}
+.hw-list li.checked::before{content:"☑ ";color:var(--primary)}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>线下康复课程 · 上肢日</h1>
+<p>松解 · 上肢训练 · 前庭调节 · 呼吸放松</p>
+</div>
+<div class="progress-bar"><div class="seg active" id="pb0"></div><div class="seg" id="pb1"></div><div class="seg" id="pb2"></div><div class="seg" id="pb3"></div></div>
+<div class="step-labels"><span class="active" id="lb0">松解</span><span id="lb1">训练</span><span id="lb2">前庭/交感</span><span id="lb3">总结</span></div>
+
+<!-- Step 1: 松解 -->
+<div class="step-page active" id="page0">
+<div class="section-title">Step 1 · 松解（15分钟）</div>
+<div class="technique-card">
+<div class="card-head"><h3>1. 胸大肌松解 - 门框拉伸</h3><span class="tag tag-warm">胸大肌</span></div>
+<div class="timer-row"><div class="timer-display" id="timer1">04:00</div><button class="btn btn-start" onclick="startTimer('timer1',240)">开始</button><button class="btn btn-reset" onclick="resetTimer('timer1',240)">重置</button></div>
+<ol class="steps-list"><li>站在门框旁，前臂贴门框，肘部与肩同高</li><li>身体微微前倾，感受胸大肌拉伸</li><li>保持躯干正直，不要耸肩</li><li>维持30秒，重复4次/侧</li></ol>
+<div class="effect">打开被压缩的胸廓，改善圆肩驼背</div>
+</div>
+<div class="technique-card">
+<div class="card-head"><h3>2. 胸小肌松解 - 筋膜球</h3><span class="tag tag-warm">胸小肌</span></div>
+<div class="timer-row"><div class="timer-display" id="timer2">03:00</div><button class="btn btn-start" onclick="startTimer('timer2',180)">开始</button><button class="btn btn-reset" onclick="resetTimer('timer2',180)">重置</button></div>
+<ol class="steps-list"><li>靠墙站立，筋膜球放在锁骨下方、胸小肌位置</li><li>身体缓慢上下移动，寻找压痛点</li><li>找到压痛点后维持20-30秒</li><li>左右胸各做1.5分钟</li></ol>
+<div class="effect">松解胸小肌，改善肩胛前伸</div>
+</div>
+<div class="technique-card">
+<div class="card-head"><h3>3. 腰方肌松解</h3><span class="tag tag-warm">腰方肌</span></div>
+<div class="timer-row"><div class="timer-display" id="timer3">04:00</div><button class="btn btn-start" onclick="startTimer('timer3',240)">开始</button><button class="btn btn-reset" onclick="resetTimer('timer3',240)">重置</button></div>
+<ol class="steps-list"><li>侧卧，下方腿伸直，上方腿屈膝踩地</li><li>治疗师拇指按压腰方肌（腰椎旁、髂骨上方）</li><li>配合深呼吸，呼气时缓慢按压</li><li>寻找压痛点，每个点维持30秒</li><li>左右各2分钟</li></ol>
+<div class="effect">缓解腰部代偿，改善骨盆侧倾</div>
+</div>
+<div class="technique-card">
+<div class="card-head"><h3>4. 后背松解 - 泡沫滚轴</h3><span class="tag tag-warm">后背</span></div>
+<div class="timer-row"><div class="timer-display" id="timer4">04:00</div><button class="btn btn-start" onclick="startTimer('timer4',240)">开始</button><button class="btn btn-reset" onclick="resetTimer('timer4',240)">重置</button></div>
+<ol class="steps-list"><li>仰卧，泡沫轴放在上背部下方</li><li>双手抱头，双脚踩地</li><li>缓慢上下滚动，从肩胛骨到胸椎中段</li><li>重点松解肩胛骨内侧压痛点</li><li>维持压痛点20-30秒</li><li>全程4分钟</li></ol>
+<div class="effect">松解菱形肌、斜方肌中下束，改善胸椎僵硬</div>
+</div>
+</div>
+
+<!-- Step 2: 训练 -->
+<div class="step-page" id="page1">
+<div class="section-title">Step 2 · 训练（30分钟）</div>
+<div class="exercise-card">
+<div class="card-head"><h3>1. 四足跪姿胸椎转体</h3><span class="tag tag-green">胸椎</span></div>
+<div class="timer-row"><div class="timer-display" id="timer5">03:00</div><button class="btn btn-start" onclick="startTimer('timer5',180)">开始</button><button class="btn btn-reset" onclick="resetTimer('timer5',180)">重置</button></div>
+<ol class="steps-list"><li>四点跪姿，双手在肩膀正下方，双膝在髋正下方</li><li>一手放头后，肘部向外打开</li><li>呼气时胸椎向同侧旋转，手肘指向天花板</li><li>吸气回正</li><li>12次/侧，2组</li></ol>
+<div class="effect">恢复胸椎旋转活动度，改善肩胛稳定性</div>
+</div>
+<div class="exercise-card">
+<div class="card-head"><h3>2. 跪姿俯卧撑</h3><span class="tag tag-green">上肢力量</span></div>
+<div class="timer-row"><div class="timer-display" id="timer6">04:00</div><button class="btn btn-start" onclick="startTimer('timer6',240)">开始</button><button class="btn btn-reset" onclick="resetTimer('timer6',240)">重置</button></div>
+<ol class="steps-list"><li>双膝跪地，双手撑地略宽于肩</li><li>身体从膝盖到头部呈一条直线</li><li>吸气缓慢下放，胸部接近地面</li><li>呼气推起，感受胸肌和肱三头发力</li><li>10-12次/组，3组</li></ol>
+<div class="effect">强化上肢推的力量，改善肩胛控制</div>
+</div>
+<div class="exercise-card">
+<div class="card-head"><h3>3. 仰卧死虫式</h3><span class="tag tag-blue">核心</span></div>
+<div class="timer-row"><div class="timer-display" id="timer7">04:00</div><button class="btn btn-start" onclick="startTimer('timer7',240)">开始</button><button class="btn btn-reset" onclick="resetTimer('timer7',240)">重置</button></div>
+<ol class="steps-list"><li>仰卧，双臂伸直指向天花板，双腿屈膝90度抬起</li><li>腰部紧贴地面（骨盆后倾）</li><li>呼气时对侧手脚同时缓慢下放（手向头顶，脚向地面）</li><li>吸气回正</li><li>10次/侧，2组</li></ol>
+<div class="effect">强化深层核心，稳定腰椎和骨盆</div>
+</div>
+<div class="exercise-card">
+<div class="card-head"><h3>4. 爬行训练 - 对侧手脚</h3><span class="tag tag-blue">全身整合</span></div>
+<div class="timer-row"><div class="timer-display" id="timer8">04:00</div><button class="btn btn-start" onclick="startTimer('timer8',240)">开始</button><button class="btn btn-reset" onclick="resetTimer('timer8',240)">重置</button></div>
+<ol class="steps-list"><li>四点跪姿开始，膝盖离地约5cm</li><li>对侧手脚同时向前移动（左手+右脚）</li><li>保持躯干稳定，骨盆不要左右晃动</li><li>向前爬行4步，再向后退回</li><li>完成8-10次来回</li></ol>
+<div class="effect">整合对侧协调，训练核心抗旋转稳定</div>
+</div>
+<div class="exercise-card">
+<div class="card-head"><h3>5. 站姿侧平举练肩</h3><span class="tag tag-green">肩膀</span></div>
+<div class="timer-row"><div class="timer-display" id="timer9">04:00</div><button class="btn btn-start" onclick="startTimer('timer9',240)">开始</button><button class="btn btn-reset" onclick="resetTimer('timer9',240)">重置</button></div>
+<ol class="steps-list"><li>站立，双脚与肩同宽，微屈膝</li><li>双手持哑铃（或矿泉水瓶），自然下垂</li><li>呼气时双臂向两侧抬起，至肩高</li><li>拇指朝上（外旋），掌心相对</li><li>吸气缓慢下放</li><li>12-15次/组，3组</li></ol>
+<div class="effect">强化三角肌中束，改善肩外展功能</div>
+</div>
+<div class="exercise-card">
+<div class="card-head"><h3>6. 站姿双手够天花板</h3><span class="tag tag-green">肩胛</span></div>
+<div class="timer-row"><div class="timer-display" id="timer10">03:00</div><button class="btn btn-start" onclick="startTimer('timer10',180)">开始</button><button class="btn btn-reset" onclick="resetTimer('timer10',180)">重置</button></div>
+<ol class="steps-list"><li>站立，背靠墙壁</li><li>双手从身体两侧向上举起，尽量触碰天花板</li><li>保持肩胛骨贴墙，不要耸肩</li><li>在最高点维持3秒</li><li>10次/组，2组</li></ol>
+<div class="effect">恢复肩胛上旋和肩关节屈曲活动度</div>
+</div>
+<div class="exercise-card">
+<div class="card-head"><h3>7. 站姿W推墙</h3><span class="tag tag-green">肩胛</span></div>
+<div class="timer-row"><div class="timer-display" id="timer11">04:00</div><button class="btn btn-start" onclick="startTimer('timer11',240)">开始</button><button class="btn btn-reset" onclick="resetTimer('timer11',240)">重置</button></div>
+<ol class="steps-list"><li>面对墙壁站立，距离约一臂远</li><li>双手屈肘呈"W"形，前臂贴墙</li><li>呼气时缓慢将手臂向上推成"Y"形</li><li>感受肩胛骨向脊柱方向收缩</li><li>吸气缓慢回到"W"</li><li>12次/组，3组</li></ol>
+<div class="effect">激活下斜方肌和菱形肌，改善圆肩</div>
+</div>
+</div>
+
+<!-- Step 3: 前庭/交感/抗阻 -->
+<div class="step-page" id="page2">
+<div class="section-title">Step 3 · 前庭/交感/抗阻（15分钟）</div>
+<div class="exercise-card">
+<div class="card-head"><h3>1. 站姿米字操</h3><span class="tag tag-purple">前庭</span></div>
+<div class="timer-row"><div class="timer-display" id="timer12">05:00</div><button class="btn btn-start" onclick="startTimer('timer12',300)">开始</button><button class="btn btn-reset" onclick="resetTimer('timer12',300)">重置</button></div>
+<ol class="steps-list"><li>站姿，双手拿笔伸直在眼前</li><li>盯着笔尖，笔尖在空中画"米"字</li><li>头不动，眼球跟随笔尖移动</li><li>速度：4秒/笔画</li><li>重复5遍</li></ol>
+<div class="effect">前庭眼球协调训练</div>
+</div>
+<div class="exercise-card">
+<div class="card-head"><h3>2. 一字步闭眼站立</h3><span class="tag tag-purple">前庭/本体</span></div>
+<div class="timer-row"><div class="timer-display" id="timer13">05:00</div><button class="btn btn-start" onclick="startTimer('timer13',300)">开始</button><button class="btn btn-reset" onclick="resetTimer('timer13',300)">重置</button></div>
+<ol class="steps-list"><li>双脚前后站成一条直线（一字步）</li><li>双手自然下垂或叉腰</li><li>闭上眼睛，保持身体稳定</li><li>维持20-30秒</li><li>可尝试双手抱胸增加难度</li><li>重复5-6次</li></ol>
+<div class="effect">训练前庭功能和本体感觉，提升平衡能力</div>
+</div>
+<div class="exercise-card">
+<div class="card-head"><h3>3. 9090呼吸</h3><span class="tag tag-purple">副交感</span></div>
+<div class="timer-row"><div class="timer-display" id="timer14">05:00</div><button class="btn btn-start" onclick="startTimer('timer14',300)">开始</button><button class="btn btn-reset" onclick="resetTimer('timer14',300)">重置</button></div>
+<ol class="steps-list"><li>仰卧，双脚踩地，膝盖和髋部各90度</li><li>鼻吸气5秒——肚子像气球鼓起来</li><li>嘴吐气8秒——肚子自然瘪下去</li><li>屏气3秒</li><li>重复8-10次</li></ol>
+<div class="effect">激活副交感神经，放松全身</div>
+</div>
+</div>
+
+<!-- Step 4: 总结 -->
+<div class="step-page" id="page3">
+<div class="section-title">Step 4 · 课程总结</div>
+<div class="summary-card">
+<h3>各阶段时长汇总</h3>
+<div class="summary-row"><span>Step 1 · 松解</span><span class="val">15 分钟</span></div>
+<div class="summary-row"><span>Step 2 · 训练</span><span class="val">30 分钟</span></div>
+<div class="summary-row"><span>Step 3 · 前庭/交感/抗阻</span><span class="val">15 分钟</span></div>
+<div class="summary-row"><span>总计</span><span class="val">60 分钟</span></div>
+</div>
+<div class="summary-card">
+<h3>康复记录</h3>
+<p style="font-size:13px;color:var(--text-muted);margin-bottom:8px">记录本次课程要点和下次建议</p>
+<textarea placeholder="请输入本次课程要点、学员表现、下次建议..."></textarea>
+</div>
+<div class="summary-card">
+<h3>家庭作业</h3>
+<ul class="hw-list">
+<li onclick="this.classList.toggle('checked')">胸大肌门框拉伸 30秒x4次（每日）</li>
+<li onclick="this.classList.toggle('checked')">四足跪姿胸椎转体 12次x2组（每日）</li>
+<li onclick="this.classList.toggle('checked')">仰卧死虫式 10次x2组（每日）</li>
+<li onclick="this.classList.toggle('checked')">站姿W推墙 12次x3组（每日）</li>
+<li onclick="this.classList.toggle('checked')">9090呼吸 8-10次（每日睡前）</li>
+<li onclick="this.classList.toggle('checked')">一字步闭眼站立 20秒x5次（每日）</li>
+</ul>
+</div>
+</div>
+
+<!-- 底部导航 -->
+<div class="nav-bar">
+<div class="nav-item active" onclick="goStep(0)"><span class="nav-icon">&#128591;</span>松解</div>
+<div class="nav-item" onclick="goStep(1)"><span class="nav-icon">&#9975;</span>训练</div>
+<div class="nav-item" onclick="goStep(2)"><span class="nav-icon">&#129504;</span>前庭</div>
+<div class="nav-item" onclick="goStep(3)"><span class="nav-icon">&#128221;</span>总结</div>
+</div>
+
+<script>
+var timers={};
+function fmt(s){var m=Math.floor(s/60),sec=s%60;return(m<10?'0':'')+m+':'+(sec<10?'0':'')+sec}
+function startTimer(id,total){
+if(timers[id]){clearInterval(timers[id]);delete timers[id]}
+var el=document.getElementById(id);
+var sec=parseInt(el.dataset.sec||total);
+el.dataset.total=total;
+function tick(){
+if(sec<=0){clearInterval(timers[id]);delete timers[id];el.textContent='00:00';el.classList.add('warning');
+try{navigator.vibrate([200,100,200])}catch(e){}return}
+el.textContent=fmt(sec);sec--;el.dataset.sec=sec}
+tick();timers[id]=setInterval(tick,1000)}
+function resetTimer(id,total){
+if(timers[id]){clearInterval(timers[id]);delete timers[id]}
+var el=document.getElementById(id);el.textContent=fmt(total);el.dataset.sec=total;el.classList.remove('warning')}
+function goStep(n){
+for(var i=0;i<4;i++){
+document.getElementById('page'+i).classList.toggle('active',i===n);
+document.getElementById('pb'+i).className='seg'+(i<n?' done':i===n?' active':'');
+document.getElementById('lb'+i).className=i===n?'active':''}
+document.querySelectorAll('.nav-item').forEach(function(el,idx){el.classList.toggle('active',idx===n)});
+window.scrollTo({top:0,behavior:'smooth'})}
+document.addEventListener('dblclick',function(e){e.preventDefault()});
+</script>
+</body>
+</html>
